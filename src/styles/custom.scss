@@ -1,0 +1,36 @@
+// src/styles/custom.scss
+
+// 1) Paleta (cámbiala cuando quieras)
+$primary: #16a34a; // verde
+$secondary: #64748b; // slate
+$success: #22c55e;
+$info: #0ea5e9;
+$warning: #f59e0b;
+$danger: #ef4444;
+$light: #f8fafc;
+$dark: #0f172a;
+
+// (opcional) mapea theme-colors si usarás utilidades bg-*, text-* personalizadas
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "success": $success,
+    "info": $info,
+    "warning": $warning,
+    "danger": $danger,
+    "light": $light,
+    "dark": $dark
+);
+
+// 2) Tokens visuales
+$body-bg: #f3f4f6; // fondo general
+$body-color: #0f172a; // texto
+$border-radius: .75rem; // radios más suaves
+$btn-border-radius: .75rem;
+$input-border-radius: .75rem;
+
+// (opcional) sombras y tipografías
+$box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08);
+
+// 3) Importa Bootstrap con tus overrides
+@import "bootstrap/scss/bootstrap";

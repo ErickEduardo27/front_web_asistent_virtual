@@ -1,0 +1,13 @@
+/* src/assets/tailwind.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* tokens simples */
+:root {
+    --card-bg: 255 255 255;
+}
+
+.dark :root {
+    --card-bg: 17 24 39;
+}

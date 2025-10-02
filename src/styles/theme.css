@@ -1,0 +1,101 @@
+/* ===== Paleta base (tema por defecto) ===== */
+:root {
+    /* Colores Bootstrap (BS 5.3 usa estas vars en la mayoría de componentes) */
+    --bs-primary: #22c55e;
+    /* emerald */
+    --bs-secondary: #64748b;
+    /* slate */
+    --bs-success: #22c55e;
+    --bs-info: #0ea5e9;
+    --bs-warning: #f59e0b;
+    --bs-danger: #ef4444;
+    --bs-light: #f8fafc;
+    --bs-dark: #0f172a;
+
+    /* RGB (algunas utilidades usan rgb) */
+    --bs-primary-rgb: 22, 163, 74;
+    --bs-secondary-rgb: 100, 116, 139;
+
+    /* Fondo & texto globales */
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #0f172a;
+
+    /* Radios y sombras suaves */
+    --radius-lg: .75rem;
+    --shadow-soft: 0 .5rem 1rem rgba(0, 0, 0, .08);
+
+    --bs-font-sans-serif: "Be Vietnam Pro", sans-serif;
+}
+
+/* ===== Tema INDIGO (ejemplo) ===== */
+[data-theme="indigo"] {
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-success: #6366f1;
+    /* para coherencia visual si usas success */
+    --bs-body-bg: #ffffff;
+}
+
+/* ===== Tema ROSE (ejemplo) ===== */
+[data-theme="rose"] {
+    --bs-primary: #e11d48;
+    --bs-primary-rgb: 225, 29, 72;
+    --bs-success: #fb7185;
+    --bs-body-bg: #ffffff;
+}
+
+
+/* Opcional: suaviza fondos “subtle” como en Rizz */
+.bg-success-subtle {
+    background-color: color-mix(in srgb, var(--bs-success) 15%, white) !important;
+}
+
+.text-success-emphasis {
+    color: var(--bs-success) !important;
+}
+
+/* ===== Ajustes de componentes para reaccionar a las vars ===== */
+
+/* Botón primario “alineado” a las vars (por si el user-agent cachea estilos) */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-primary) 90%, white);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-primary) 90%, white);
+    --bs-btn-active-bg: color-mix(in srgb, var(--bs-primary) 80%, black);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--bs-primary) 80%, black);
+}
+
+/* Focus ring más sutil con el primario actual */
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+    --bs-focus-ring-color: color-mix(in srgb, var(--bs-primary) 30%, transparent);
+    border-color: var(--bs-primary);
+    box-shadow: none;
+}
+
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    box-shadow: none;
+}
+
+
+/* Card & radios suaves (opcional) */
+.card {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+
+.form-control,
+.btn {
+    border-radius: var(--radius-lg);
+}
+
+/* Fondo y texto global desde variables */
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
