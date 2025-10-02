@@ -9,7 +9,7 @@ export function useLocalStorage<T>(
       write: (value: T) => string
     }
   } = {}
-): [Ref<T>, (value: T) => void] {
+) {
   const {
     serializer = {
       read: JSON.parse,
@@ -17,7 +17,7 @@ export function useLocalStorage<T>(
     }
   } = options
 
-  const read = () => {
+  const read = (): T => {
     try {
       const item = localStorage.getItem(key)
       if (item !== null) {
@@ -42,7 +42,7 @@ export function useLocalStorage<T>(
   }
 
   const storedValue = read()
-  const state = ref<T>(storedValue)
+  const state = ref(storedValue) as Ref<T>
 
   watch(
     state,
@@ -50,7 +50,9 @@ export function useLocalStorage<T>(
     { deep: true }
   )
 
-  return [state, (value: T) => {
+  const setState = (value: T) => {
     state.value = value
-  }]
+  }
+
+  return [state, setState] as const
 }
