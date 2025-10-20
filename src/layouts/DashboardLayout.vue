@@ -4,8 +4,8 @@
     <Sidebar />
     <Topbar />
     <main class="main-content">
-      <div class="p-6 space-y-6">
-        <slot />
+      <div class="p-6 space-y-6 main-content-container" style="max-width: 80rem;margin: 0 auto;">
+        <slot/>
       </div>
     </main>
   </div>
@@ -37,7 +37,12 @@ const mainContentMargin = computed(() => {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background: #f7f9fb;
 }
-
+.main-content-container{
+  background-color: #fff;
+  border-radius: 12px;
+  max-width: 80rem;
+  margin: 0 auto !important;
+}
 /* Responsive adjustments */
 @media (max-width: 1024px) {
   .main-content {

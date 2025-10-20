@@ -28,273 +28,70 @@
     </div>
 
     <!-- MAIN MENU Section -->
-    <div class="section-header">MAIN MENU</div>
+    <div class="section-header">MENÚ PRINCIPAL</div>
     
-    <!-- Dashboards (Active) -->
-    <div class="nav-item active" data-tooltip="Dashboards">
-      <div class="nav-item-content" @click="toggleSection('dashboards')">
-        <i class="bi bi-house-door"></i>
-        <span>Dashboards</span>
-        <i :class="expandedSections.dashboards ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.dashboards" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.dashboards"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Applications -->
-    <div class="nav-item" data-tooltip="Applications">
-      <div class="nav-item-content" @click="toggleSection('applications')">
-        <i class="bi bi-grid-3x3-gap"></i>
-        <span>Applications</span>
-        <i :class="expandedSections.applications ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.applications" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.applications"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- COMPONENTS Section -->
-    <div class="section-header">COMPONENTS</div>
-    
-    <!-- UI Elements -->
-    <div class="nav-item" data-tooltip="UI Elements">
-      <div class="nav-item-content" @click="toggleSection('uiElements')">
-        <i class="bi bi-circle"></i>
-        <span>UI Elements</span>
-        <i :class="expandedSections.uiElements ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.uiElements" class="nav-subitems">
-          <RouterLink
-          v-for="item in navigationItems.uiElements"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-          </RouterLink>
-        </div>
-      </div>
-
-    <!-- Advanced UI -->
-    <div class="nav-item" data-tooltip="Advanced UI">
-      <div class="nav-item-content" @click="toggleSection('advancedUI')">
-        <i class="bi bi-hand-index"></i>
-        <span>Advanced UI</span>
-        <span class="new-badge">New</span>
-        <i :class="expandedSections.advancedUI ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.advancedUI" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.advancedUI"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Forms -->
-    <div class="nav-item" data-tooltip="Forms">
-      <div class="nav-item-content" @click="toggleSection('forms')">
-        <i class="bi bi-file-text"></i>
-        <span>Forms</span>
-        <i :class="expandedSections.forms ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.forms" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.forms"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Charts -->
-    <div class="nav-item" data-tooltip="Charts">
-      <div class="nav-item-content" @click="toggleSection('charts')">
-        <i class="bi bi-bar-chart"></i>
-        <span>Charts</span>
-        <i :class="expandedSections.charts ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.charts" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.charts"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Tables -->
-    <div class="nav-item" data-tooltip="Tables">
-      <div class="nav-item-content" @click="toggleSection('tables')">
-        <i class="bi bi-table"></i>
-        <span>Tables</span>
-        <i :class="expandedSections.tables ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.tables" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.tables"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Icons -->
-    <div class="nav-item" data-tooltip="Icons">
-      <div class="nav-item-content" @click="toggleSection('icons')">
-        <i class="bi bi-trophy"></i>
-        <span>Icons</span>
-        <i :class="expandedSections.icons ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.icons" class="nav-subitems">
-      <RouterLink
-          v-for="item in navigationItems.icons"
-        :key="item.to"
-        :to="item.to"
-          class="nav-subitem"
-        :class="{ active: $route.path === item.to }"
+    <!-- Dynamic Components from User Profiles -->
+    <div 
+      v-for="component in userComponents" 
+      :key="component.id"
+      class="nav-item"
+      :class="{ active: isComponentActive(component) }"
+      :data-tooltip="component.nombre"
+    >
+      <!-- Component with children -->
+      <div 
+        v-if="hasChildren(component)"
+        class="nav-item-content" 
+        @click="toggleComponent(component.id)"
       >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-        <span>{{ item.label }}</span>
+        <i :class="getComponentIcon(component.nombre)"></i>
+        <span>{{ component.nombre }}</span>
+        <i :class="expandedComponents[component.id] ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
+      </div>
+      
+      <!-- Component without children (direct link) -->
+      <RouterLink
+        v-else
+        :to="getComponentRoute(component)"
+        class="nav-item-content"
+        :class="{ active: $route.path === getComponentRoute(component) }"
+      >
+        <i :class="getComponentIcon(component.nombre)"></i>
+        <span>{{ component.nombre }}</span>
       </RouterLink>
-      </div>
-    </div>
-
-    <!-- Maps -->
-    <div class="nav-item" data-tooltip="Maps">
-      <div class="nav-item-content" @click="toggleSection('maps')">
-        <i class="bi bi-geo-alt"></i>
-        <span>Maps</span>
-        <i :class="expandedSections.maps ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.maps" class="nav-subitems">
+      
+      <!-- Children components -->
+      <div v-if="hasChildren(component) && expandedComponents[component.id]" class="nav-subitems">
         <RouterLink
-          v-for="item in navigationItems.maps"
-          :key="item.to"
-          :to="item.to"
+          v-for="child in component.children"
+          :key="child.id"
+          :to="getComponentRoute(child)"
           class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
+          :class="{ active: $route.path === getComponentRoute(child) }"
         >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
+          <div class="subitem-dot" :class="{ active: $route.path === getComponentRoute(child) }"></div>
+          <span>{{ child.nombre }}</span>
         </RouterLink>
       </div>
     </div>
 
-    <!-- Email Templates -->
-    <div class="nav-item" data-tooltip="Email Templates">
-      <div class="nav-item-content" @click="toggleSection('emailTemplates')">
-        <i class="bi bi-envelope-arrow-up"></i>
-        <span>Email Templates</span>
-        <i :class="expandedSections.emailTemplates ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.emailTemplates" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.emailTemplates"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
 
     <!-- CRAFTED Section -->
-    <div class="section-header">CRAFTED</div>
+    <!-- <div class="section-header">CRAFTED</div> -->
     
-    <!-- Pages -->
-    <div class="nav-item" data-tooltip="Pages">
-      <div class="nav-item-content" @click="toggleSection('pages')">
-        <i class="bi bi-file-earmark-star"></i>
-        <span>Pages</span>
-        <i :class="expandedSections.pages ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-        </div>
-      <div v-show="expandedSections.pages" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.pages"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
 
-    <!-- Authentication -->
-    <div class="nav-item" data-tooltip="Authentication">
-      <div class="nav-item-content" @click="toggleSection('authentication')">
-        <i class="bi bi-person-lock"></i>
-        <span>Authentication</span>
-        <i :class="expandedSections.authentication ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
-      </div>
-      <div v-show="expandedSections.authentication" class="nav-subitems">
-        <RouterLink
-          v-for="item in navigationItems.authentication"
-          :key="item.to"
-          :to="item.to"
-          class="nav-subitem"
-          :class="{ active: $route.path === item.to }"
-        >
-          <div class="subitem-dot" :class="{ active: $route.path === item.to }"></div>
-          <span>{{ item.label }}</span>
-        </RouterLink>
-      </div>
-    </div>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSidebar } from '@/composables/useSidebar'
+import { useAuthStore } from '@/stores/auth'
+import type { Componente } from '@/stores/auth'
+
+// Auth store
+const authStore = useAuthStore()
 
 // Sidebar state management
 const { 
@@ -317,7 +114,81 @@ const closeSidebar = () => {
   }
 }
 
-// Reactive state for expandable sections
+// Get user components from auth store
+const userComponents = computed(() => {
+  const components: Componente[] = []
+  
+  // Extract all components from user profiles
+  authStore.perfiles.forEach(perfil => {
+    perfil.componentes.forEach(componente => {
+      // Check if component already exists
+      const existingComponent = components.find(c => c.id === componente.id)
+      if (!existingComponent) {
+        components.push({
+          ...componente,
+          children: [] // Initialize children array
+        })
+      }
+    })
+  })
+  
+  return components
+})
+
+// Reactive state for expandable components
+const expandedComponents = ref<Record<number, boolean>>({})
+
+// Check if component has children (for future expansion)
+const hasChildren = (component: Componente) => {
+  return component.children && component.children.length > 0
+}
+
+// Toggle component expansion
+const toggleComponent = (componentId: number) => {
+  if (shouldShowExpanded.value) {
+    expandedComponents.value[componentId] = !expandedComponents.value[componentId]
+  }
+}
+
+// Check if component is active
+const isComponentActive = (component: Componente) => {
+  const currentRoute = window.location.pathname
+  return currentRoute === getComponentRoute(component)
+}
+
+// Get component route
+const getComponentRoute = (component: Componente) => {
+  // Convert component name to route
+  const routeMap: Record<string, string> = {
+    'Dashboard': '/dashboard',
+    'Bandejas de tickets': '/tickets',
+    'Chat': '/chat',
+    'Colas/Grupos': '/queues',
+    'Usuarios': '/users',
+    'Equipos & Horarios': '/teams',
+    'Perfiles': '/profiles',
+    'Nuevo Ticket': '/ticket-cliente'
+  }
+  
+  return routeMap[component.nombre] || `/component/${component.id}`
+}
+
+// Get component icon
+const getComponentIcon = (componentName: string) => {
+  const iconMap: Record<string, string> = {
+    'Dashboard': 'bi bi-house-door',
+    'Bandejas de tickets': 'bi bi-inbox',
+    'Chat': 'bi bi-chat-dots',
+    'Colas/Grupos': 'bi bi-people',
+    'Usuarios': 'bi bi-person-gear',
+    'Equipos & Horarios': 'bi bi-clock-history',
+    'Perfiles': 'bi bi-person-badge'
+  }
+  
+  return iconMap[componentName] || 'bi bi-circle'
+}
+
+// Reactive state for expandable sections (legacy)
 const expandedSections = ref({
   dashboards: true, // Dashboards starts expanded
   applications: false,
@@ -461,8 +332,12 @@ const navigationItems = {
 .sidebar--collapsed .new-badge,
 .sidebar--collapsed .nav-item-content .bi-chevron-right,
 .sidebar--collapsed .nav-item-content .bi-chevron-down {
+ /*  display: none;
+  opacity: 0;
+  visibility: hidden; */
   opacity: 0;
   visibility: hidden;
+  position: absolute;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
@@ -470,6 +345,7 @@ const navigationItems = {
 .sidebar--collapsed .nav-item-content i.bi {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .sidebar--expanded .brand-text,
@@ -697,7 +573,7 @@ const navigationItems = {
   color: #6b7280;
   font-size: 13px;
   transition: color 0.15s ease;
-  text-decoration: none;
+  text-decoration: none !important;
   border-radius: 6px;
   margin: 2px 0;
 }
@@ -764,7 +640,9 @@ const navigationItems = {
   z-index: 998;
   backdrop-filter: blur(2px);
 }
-
+a{
+  text-decoration: none !important;
+}
 /* Responsive sidebar behavior */
 @media (max-width: 1024px) {
   .sidebar {

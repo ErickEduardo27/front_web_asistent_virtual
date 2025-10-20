@@ -1,45 +1,26 @@
-/* import './assets/main.css'
-
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import VueApexCharts from 'vue3-apexcharts'
-
 import App from './App.vue'
 import router from './router'
+import { useAuthStore } from './stores/auth'
 
-const app = createApp(App)
-
-app.use(createPinia())
-app.use(router)
-app.use(VueApexCharts)
-
-app.mount('#app') */
-
-// src/main.ts
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
-import './assets/tailwind.css'
+// CSS imports
+/* import './assets/tailwind.css' */
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap'
 import 'bootstrap-icons/font/bootstrap-icons.css'
-// Importa tu build con variables
-/* import '@/styles/custom.scss' */
-
 import '@/styles/theme.css'
-// Si usas JS de bootstrap (modal, dropdown, etc.):
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-/* createApp(App).use(router).mount('#app') */
-// src/main.ts
-/* import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
- */
-// CSS & JS de Bootstrap
-/* import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap' */
+import '@/assets/tailwind.css'
 
-// (opcional) íconos de Bootstrap
-/* import 'bootstrap-icons/font/bootstrap-icons.css' */
+const app = createApp(App)
+const pinia = createPinia()
 
-createApp(App).use(router).mount('#app')
+app.use(pinia)
+app.use(router)
+
+// Initialize authentication state
+const authStore = useAuthStore()
+authStore.checkAuth()
+
+app.mount('#app')

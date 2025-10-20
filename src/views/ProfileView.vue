@@ -8,9 +8,9 @@
             <User class="h-12 w-12 text-primary-600" />
           </div>
           <div>
-            <h1 class="text-2xl font-bold text-neutral-900">{{ authStore.user?.name }}</h1>
+            <h1 class="text-2xl font-bold text-neutral-900">{{ authStore.user?.nombre }}</h1>
             <p class="text-neutral-600">{{ authStore.user?.email }}</p>
-            <p class="text-sm text-neutral-500 capitalize">{{ authStore.user?.role }} Account</p>
+            <p class="text-sm text-neutral-500 capitalize">{{ authStore.user?.perfiles[0].nombre }} Account</p>
           </div>
         </div>
       </div>
@@ -193,7 +193,7 @@ const isUpdating = ref(false)
 const isChangingPassword = ref(false)
 
 const profile = ref({
-  name: authStore.user?.name || '',
+  name: authStore.user?.nombre || '',
   email: authStore.user?.email || '',
   phone: '+1 (555) 123-4567',
   bio: 'Software developer passionate about creating amazing user experiences.'

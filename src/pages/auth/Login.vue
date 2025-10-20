@@ -12,16 +12,64 @@
     </div>
 
     <div class="card-body p-4 p-md-5">
-      <!-- Usuario -->
-        <label for="emailInput" class="text-muted m-1 ">Username</label>
-        <input v-model="email" type="email" class="form-control form-control-sm  rounded-2 py-2 px-3"  id="emailInput" placeholder="name@example.com" required>
+      <!-- Error Message -->
+      <div v-if="error" class="alert alert-danger alert-sm mb-3" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        {{ error }}
+      </div>
 
+      <!-- Username -->
+     <!--  <label for="usernameInput" class="text-muted m-1">Username</label>
+      <input 
+        v-model="username" 
+        type="text" 
+        class="form-control form-control-sm rounded-2 py-2 px-3 mb-3"  
+        id="usernameInput" 
+        placeholder="anibal_smith" 
+        required
+      > -->
+
+      <!-- Nombre -->
+      <!-- <label for="nombreInput" class="text-muted m-1">Nombre</label>
+      <input 
+        v-model="nombre" 
+        type="text" 
+        class="form-control form-control-sm rounded-2 py-2 px-3 mb-3"  
+        id="nombreInput" 
+        placeholder="Anibal Smith" 
+      > -->
+
+      <!-- Email -->
+      <label for="emailInput" class="text-muted m-1">Email</label>
+      <input 
+        v-model="email" 
+        type="email" 
+        class="form-control form-control-sm rounded-2 py-2 px-3 mb-3"  
+        id="emailInput" 
+        placeholder="anibal.smith@example.com" 
+      >
 
       <!-- Password -->
-      <label for="passwordInput" class="text-muted m-1 my-2" >Password</label>
-        <input v-model="password" type="password" class="form-control form-control-sm rounded-2 mb-3 py-2 px-3"  aria-label=".form-control-sm example" id="passwordInput" placeholder="••••••••" required>
-        <!-- <input class="form-control" type="text" placeholder="Default input" aria-label="default input example"> -->
-        
+      <label for="passwordInput" class="text-muted m-1">Password</label>
+      <input 
+        v-model="password" 
+        type="password" 
+        class="form-control form-control-sm rounded-2 py-2 px-3 mb-3"  
+        id="passwordInput" 
+        placeholder="••••••••" 
+        required
+      >
+
+      <!-- Confirm Password -->
+     <!--  <label for="passwordConfirmInput" class="text-muted m-1">Confirmar Password</label>
+      <input 
+        v-model="passwordConfirm" 
+        type="password" 
+        class="form-control form-control-sm rounded-2 py-2 px-3 mb-3"  
+        id="passwordConfirmInput" 
+        placeholder="••••••••" 
+        required
+      > -->
 
       <!-- Remember & forgot -->
       <div class="d-flex align-items-center justify-content-between mb-3">
@@ -32,10 +80,30 @@
         <a href="#" class="small text-decoration-none">Forgot password?</a>
       </div>
 
-      <!-- Botón login: usa color primario del tema -->
-      <button @click="login" class="btn btn-primary btn-sm w-100 py-2 rounded-3 fw-semibold">
-        Log In <i class="bi bi-box-arrow-in-right ms-1"></i>
-      </button>
+      <!-- Botones -->
+      <div class="d-grid gap-2">
+        <!-- Botón login -->
+        <button 
+          @click="login" 
+          class="btn btn-primary btn-sm py-2 rounded-3 fw-semibold"
+          :disabled="isLoading"
+        >
+          <span v-if="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+          <i v-else class="bi bi-box-arrow-in-right me-1"></i>
+          {{ isLoading ? 'Iniciando sesión...' : 'Log In' }}
+        </button>
+
+        <!-- Botón para datos de ejemplo -->
+        <button 
+          @click="loginWithExampleData" 
+          type="button"
+          class="btn btn-outline-secondary btn-sm py-2 rounded-3"
+          :disabled="isLoading"
+        >
+          <i class="bi bi-person-check me-1"></i>
+          Usar datos de ejemplo
+        </button>
+      </div>
 
       <!-- CTA registro -->
       <p class="text-center mt-3 mb-2 small">
@@ -63,14 +131,73 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-const router = useRouter()
-const email = ref(''); const password = ref(''); const remember = ref(false)
+import { ref, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+import type { LoginRequest } from '@/stores/auth'
 
-const login = () => {
-  localStorage.setItem('demo_token', 'ok')
-  router.push('/')
+const router = useRouter()
+const route = useRoute()
+const authStore = useAuthStore()
+
+// Form data
+const username = ref('')
+const nombre = ref('')
+const email = ref('')
+const password = ref('')
+const passwordConfirm = ref('')
+const remember = ref(false)
+
+// Error handling
+const error = computed(() => authStore.error)
+const isLoading = computed(() => authStore.isLoading)
+
+const login = async () => {
+  try {
+    // Validar campos requeridos
+    if (!email.value || !password.value) {
+      throw new Error('Username y password son requeridos')
+    }
+
+    // Validar que las contraseñas coincidan
+   /*  if (password.value !== passwordConfirm.value) {
+      throw new Error('Las contraseñas no coinciden')
+    } */
+
+    // Preparar datos para el login
+    const loginData: LoginRequest = {
+      /* nombre: nombre.value || username.value, */
+      email: email.value || `${username.value}@example.com`,
+      password: password.value,
+     /*  password_confirm: passwordConfirm.value, */
+      estado: true
+    }
+
+    // Realizar login
+    await authStore.login(loginData)
+
+    // Redirigir a la ruta original o al dashboard
+    const redirectPath = route.query.redirect as string || '/dashboard'
+    if(authStore.perfiles[0].nombre == 'Solicitante') {
+      console.log('Solicitante ingreso')
+      router.push('/ticket-cliente')
+    } else {
+      router.push(redirectPath)
+    }
+
+  } catch (err) {
+    console.error('Error en login:', err)
+    // El error ya está manejado en el store
+  }
+}
+
+// Login con datos de ejemplo para testing
+const loginWithExampleData = () => {
+  username.value = 'anibal_smith'
+  nombre.value = 'Anibal Smith'
+  email.value = 'anibal.smith@example.com'
+  password.value = 'Eli-edu4655'
+  passwordConfirm.value = 'Eli-edu4655'
 }
 
 </script>
