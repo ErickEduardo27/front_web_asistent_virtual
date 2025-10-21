@@ -2,13 +2,16 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
+
+/* const vueDevTools = require('vite-plugin-vue-devtools').default
+const devPlugins = [vueDevTools()] */
+
 export default defineConfig({
   plugins: [
     vue(),
-    vueDevTools(),
+    // ...devPlugins,
   ],
   resolve: {
     alias: {
