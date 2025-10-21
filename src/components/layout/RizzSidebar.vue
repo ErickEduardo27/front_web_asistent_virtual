@@ -67,7 +67,7 @@
             <User class="w-5 h-5 text-white" />
           </div>
           <div class="flex-1">
-            <p class="text-white text-sm font-medium">{{ authStore.user?.name }}</p>
+            <p class="text-white text-sm font-medium">{{ authStore.user?.nombre }}</p>
             <p class="text-white/60 text-xs">{{ authStore.user?.email }}</p>
           </div>
           <ChevronRight class="w-4 h-4 text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />

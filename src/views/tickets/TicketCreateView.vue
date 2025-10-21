@@ -34,53 +34,53 @@
           </div>
 
           <div class="form-group">
-            <label>Equipo *</label>
+           <!--  <label>Equipo *</label>
             <select v-model="form.team" required>
               <option value="">Seleccionar equipo</option>
               <option v-for="team in teams" :key="team.id" :value="team.id">
                 {{ team.name }}
               </option>
-            </select>
+            </select> -->
           </div>
 
           <div class="form-group">
             <label>Prioridad</label>
-            <select v-model="form.priority">
+            <!-- <select v-model="form.priority">
               <option value="">Seleccionar prioridad</option>
               <option v-for="priority in priorities" :key="priority.id" :value="priority.id">
                 {{ priority.name }}
               </option>
-            </select>
+            </select> -->
           </div>
 
           <div class="form-group">
             <label>Categoría</label>
-            <select v-model="form.category">
+            <!-- <select v-model="form.category">
               <option value="">Seleccionar categoría</option>
               <option v-for="category in categories" :key="category.id" :value="category.id">
                 {{ category.name }}
               </option>
-            </select>
+            </select> -->
           </div>
 
           <div class="form-group">
             <label>Canal</label>
-            <select v-model="form.channel">
+            <!-- <select v-model="form.channel">
               <option value="">Seleccionar canal</option>
               <option v-for="channel in channels" :key="channel.id" :value="channel.id">
                 {{ channel.name }}
               </option>
-            </select>
+            </select> -->
           </div>
 
           <div class="form-group">
             <label>Agente Asignado</label>
-            <select v-model="form.agent">
+            <!-- <select v-model="form.agent">
               <option value="">Sin asignar</option>
               <option v-for="agent in agents" :key="agent.id" :value="agent.id">
-                {{ agent.user.nombre }}
+                {{ agent.nombre }}
               </option>
-            </select>
+            </select> -->
           </div>
 
           <div class="form-group">
@@ -142,7 +142,7 @@ const channels = ref([])
 const agents = ref([])
 
 // Cargar datos iniciales
-onMounted(async () => {
+/* onMounted(async () => {
   try {
     const [teamsRes, prioritiesRes, categoriesRes, channelsRes, agentsRes] = await Promise.all([
       teamService.getAll(),
@@ -160,7 +160,7 @@ onMounted(async () => {
   } catch (error) {
     console.error('Error cargando datos:', error)
   }
-})
+}) */
 
 // Procesar tags del input
 watch(tagsInput, (newValue) => {

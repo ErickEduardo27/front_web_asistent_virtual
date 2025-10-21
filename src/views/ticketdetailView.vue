@@ -241,7 +241,7 @@
                 <li class="mb-2 d-flex align-items-center gap-2">
                   <i class="bi bi-card-text"></i>
                   <span class="text-muted">Full Name :</span>
-                  <span class="ms-1 fw-semibold">{{ model.user?.name || 'Sin nombre' }}</span>
+                  <span class="ms-1 fw-semibold">{{ model.user?.nombre || 'Sin nombre' }}</span>
                 </li>
                 <li class="mb-2 d-flex align-items-center gap-2">
                   <i class="bi bi-envelope"></i>

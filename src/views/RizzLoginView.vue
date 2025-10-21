@@ -200,7 +200,11 @@ const isFormValid = computed(() => {
 
 const handleLogin = async () => {
   try {
-    await authStore.login(form.value.email, form.value.password)
+    await authStore.login({
+      email: form.value.email,
+      password: form.value.password,
+      estado: true
+    })
     const redirectTo = route.query.redirect as string || '/rizz-dashboard'
     router.push(redirectTo)
   } catch (error) {

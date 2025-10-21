@@ -107,7 +107,7 @@
             <select v-model="form.agent">
               <option value="">Sin asignar</option>
               <option v-for="agent in agents" :key="agent.id" :value="agent.id">
-                {{ agent.user.nombre }}
+                {{ agent.user_name }}
               </option>
             </select>
           </div>

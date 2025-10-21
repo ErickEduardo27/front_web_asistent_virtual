@@ -137,7 +137,11 @@ const handleLogin = async () => {
   if (!validateForm()) return
 
   try {
-    await authStore.login(form.value.email, form.value.password)
+    await authStore.login({
+      email: form.value.email,
+      password: form.value.password,
+      estado: true
+    })
     
     const redirectTo = route.query.redirect as string || '/dashboard'
     router.push(redirectTo)

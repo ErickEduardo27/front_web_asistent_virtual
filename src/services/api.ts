@@ -2,7 +2,7 @@ import axios from 'axios';
 import type { AxiosInstance, AxiosResponse } from 'axios';
 
 // Configuración base de la API
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.redbaron.click/api'
 
 class ApiService {
     private api: AxiosInstance
@@ -80,6 +80,16 @@ class ApiService {
             },
         })
         return response.data
+    }
+
+    // Método para obtener la instancia de axios (para casos especiales)
+    getAxiosInstance(): AxiosInstance {
+        return this.api
+    }
+
+    // Método para obtener la URL base
+    getBaseURL(): string {
+        return this.api.defaults.baseURL || ''
     }
 }
 

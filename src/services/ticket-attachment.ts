@@ -39,7 +39,7 @@ export class TicketAttachmentService {
 
     // Descargar adjunto
     async download(id: string): Promise<Blob> {
-        const response = await api.api.get(`${this.endpoint}/${id}/download/`, {
+        const response = await api.getAxiosInstance().get(`${this.endpoint}/${id}/download/`, {
             responseType: 'blob'
         })
         return response.data
@@ -47,7 +47,7 @@ export class TicketAttachmentService {
 
     // Obtener URL de descarga
     getDownloadUrl(id: string): string {
-        return `${api.api.defaults.baseURL}${this.endpoint}/${id}/download/`
+        return `${api.getBaseURL()}${this.endpoint}/${id}/download/`
     }
 }
 
