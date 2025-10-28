@@ -1,13 +1,13 @@
 <!-- src/shared/Sidebar.vue -->
 <template>
   <!-- Mobile overlay -->
-  <div 
+  <div
     v-if="!isHidden && windowWidth < 1024"
     class="sidebar-overlay"
     @click="closeSidebar"
   ></div>
-  
-  <aside 
+
+  <aside
     class="sidebar"
     :class="{
       'sidebar--collapsed': isCollapsed && !shouldShowExpanded,
@@ -29,26 +29,26 @@
 
     <!-- MAIN MENU Section -->
     <div class="section-header">MENÚ PRINCIPAL</div>
-    
+
     <!-- Dynamic Components from User Profiles -->
-    <div 
-      v-for="component in userComponents" 
+    <div
+      v-for="component in userComponents"
       :key="component.id"
       class="nav-item"
       :class="{ active: isComponentActive(component) }"
       :data-tooltip="component.nombre"
     >
       <!-- Component with children -->
-      <div 
+      <div
         v-if="hasChildren(component)"
-        class="nav-item-content" 
+        class="nav-item-content"
         @click="toggleComponent(component.id)"
       >
         <i :class="getComponentIcon(component.nombre)"></i>
         <span>{{ component.nombre }}</span>
         <i :class="expandedComponents[component.id] ? 'bi bi-chevron-down' : 'bi bi-chevron-right'"></i>
       </div>
-      
+
       <!-- Component without children (direct link) -->
       <RouterLink
         v-else
@@ -59,7 +59,7 @@
         <i :class="getComponentIcon(component.nombre)"></i>
         <span>{{ component.nombre }}</span>
       </RouterLink>
-      
+
       <!-- Children components -->
       <div v-if="hasChildren(component) && expandedComponents[component.id]" class="nav-subitems">
         <RouterLink
@@ -78,7 +78,7 @@
 
     <!-- CRAFTED Section -->
     <!-- <div class="section-header">CRAFTED</div> -->
-    
+
 
   </aside>
 </template>
@@ -94,11 +94,11 @@ import type { Componente } from '@/stores/auth'
 const authStore = useAuthStore()
 
 // Sidebar state management
-const { 
-  isExpanded, 
-  isCollapsed, 
-  isHidden, 
-  shouldShowExpanded, 
+const {
+  isExpanded,
+  isCollapsed,
+  isHidden,
+  shouldShowExpanded,
   sidebarWidth,
   windowWidth,
   setHovering,
@@ -117,7 +117,7 @@ const closeSidebar = () => {
 // Get user components from auth store
 const userComponents = computed(() => {
   const components: Componente[] = []
-  
+
   // Extract all components from user profiles
   authStore.perfiles.forEach(perfil => {
     perfil.componentes.forEach(componente => {
@@ -131,7 +131,7 @@ const userComponents = computed(() => {
       }
     })
   })
-  
+
   return components
 })
 
@@ -167,9 +167,10 @@ const getComponentRoute = (component: Componente) => {
     'Usuarios': '/users',
     'Equipos & Horarios': '/teams',
     'Perfiles': '/profiles',
-    'Nuevo Ticket': '/ticket-cliente'
+    'Nuevo Ticket': '/ticket-cliente',
+    'Bandejas de tickets Agente': '/tickets-agente'
   }
-  
+
   return routeMap[component.nombre] || `/component/${component.id}`
 }
 
@@ -184,7 +185,7 @@ const getComponentIcon = (componentName: string) => {
     'Equipos & Horarios': 'bi bi-clock-history',
     'Perfiles': 'bi bi-person-badge'
   }
-  
+
   return iconMap[componentName] || 'bi bi-circle'
 }
 
@@ -208,7 +209,7 @@ const expandedSections = ref({
 const toggleSection = (section: string) => {
   // Only allow toggling when sidebar is expanded or hovering
   if (shouldShowExpanded.value) {
-    expandedSections.value[section as keyof typeof expandedSections.value] = 
+    expandedSections.value[section as keyof typeof expandedSections.value] =
       !expandedSections.value[section as keyof typeof expandedSections.value]
   }
 }
@@ -648,11 +649,11 @@ a{
   .sidebar {
     z-index: 999;
   }
-  
+
   .sidebar--hidden {
     transform: translateX(-100%);
   }
-  
+
   .sidebar--expanded {
     transform: translateX(0);
   }

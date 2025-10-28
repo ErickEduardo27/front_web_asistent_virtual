@@ -21,8 +21,7 @@
           </div>
           <div class="form-group">
             <label>Nuevo Estado</label>
-            <select v-model.number="form.newStatusId">
-              <option value="">Seleccionar estado</option>
+            <select v-model.number="form.newStatusId" placeholder="Seleccionar nuevo estado">
               <option v-for="s in availableStatuses" :key="s.id" :value="s.id">{{ s.name }}</option>
             </select>
           </div>
@@ -39,7 +38,7 @@
           <button type="button" class="btn ghost" @click="closeModal">
             Cancelar
           </button>
-          <button type="submit" class="btn solid" :disabled="loading">
+          <button type="submit" class="btn solid" :disabled="loading || (form.statusChangeDescription==='' && form.newStatusId==null)">
             <span v-if="loading">Guardando...</span>
             <span v-else>Guardar Cambios</span>
           </button>
@@ -53,6 +52,8 @@
 import { ref, reactive, watch, onMounted, computed } from 'vue'
 import { ticketService, teamService, priorityService, categoryService, channelService, agentService, ticketStatusService } from '@/services'
 import type { Team, Priority, Category, Channel, Agent, Ticket, TicketStatus } from '@/types/tickets'
+import { HistoryTicketService } from '@/services/history-ticket'
+import { useAuthStore } from '@/stores/auth'
 
 // Props
 interface Props {
@@ -156,6 +157,8 @@ const resetForm = () => {
   form.team = ''
   form.agent = ''
 }
+const authStore = useAuthStore()
+const userId = authStore.user?.id
 
 // Actualizar ticket
 const updateTicket = async () => {
@@ -164,18 +167,17 @@ const updateTicket = async () => {
     if (!props.ticket?.id) return
 
     const updateData = {
-      title: form.title,
-      description: form.description,
       status: form.newStatusId ?? undefined,
-      extra: form.statusChangeDescription ? { status_change_description: form.statusChangeDescription } : undefined,
-      priority: form.priority ? parseInt(form.priority) : undefined,
-      category: form.category ? form.category : undefined,
-      channel: form.channel ? parseInt(form.channel) : undefined,
-      team: form.team ? form.team : undefined,
-      agent: form.agent ? form.agent : undefined
     }
 
-    const updatedTicket = await ticketService.update(props.ticket.id, updateData)
+    const updatedTicket = await ticketService.assign(props.ticket.id, updateData)
+    await new HistoryTicketService().create({
+      ticket: props.ticket.id,
+      estado: form.newStatusId,
+      descripcion:  form.statusChangeDescription,
+      justificacion: '',
+      cambiado_por_id: userId
+    })
     emit('updated', updatedTicket)
     closeModal()
   } catch (error) {
@@ -366,12 +368,12 @@ onMounted(() => {
   .form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .form-group:first-child,
   .form-group:nth-child(2) {
     grid-column: 1;
   }
-  
+
   .modal {
     margin: 10px;
     max-height: calc(100vh - 20px);

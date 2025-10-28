@@ -10,14 +10,14 @@
              <option :value="25">25</option>
              <option :value="50">50</option>
            </select>
-           entries per page
+           registros por página
          </label>
        </div>
        <div class="spacer"/>
-       <button class="btn ghost" @click="onFilter"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Filter</button>
-       <button class="btn solid" @click="onAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add Contact</button>
+       <!-- <button class="btn ghost" @click="onFilter"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Filtrar</button> -->
+       <button class="btn solid btn-sm" @click="onAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nuevo</button>
        <div class="search">
-         <input v-model="q" placeholder="Search..." />
+         <input v-model="q" placeholder="Buscar..." />
        </div>
      </div>
    </header>
@@ -26,18 +26,19 @@
         <table>
           <thead>
             <tr>
-              <th class="w-24"><input type="checkbox" v-model="masterChecked" @change="toggleAll"/></th>
-              <th @click="sortBy('name')" class="sortable">Customer <SortArrow :dir="sort.key==='name'?sort.dir:undefined"/></th>
-              <th @click="sortBy('email')" class="sortable">Email <SortArrow :dir="sort.key==='email'?sort.dir:undefined"/></th>
-              <th @click="sortBy('phone')" class="sortable">Phone No <SortArrow :dir="sort.key==='phone'?sort.dir:undefined"/></th>
-              <th @click="sortBy('status')" class="sortable">Status <SortArrow :dir="sort.key==='status'?sort.dir:undefined"/></th>
-             <!--  <th @click="sortBy('source')" class="sortable">Source <SortArrow :dir="sort.key==='source'?sort.dir:undefined"/></th> -->
-              <th class="text-right">Action</th>
+              <!-- <th class="w-24"><input type="checkbox" v-model="masterChecked" @change="toggleAll"/></th> -->
+              <th @click="sortBy('name')" class="sortable">Nombre <SortArrow :dir="sort.key==='name'?sort.dir:undefined"/></th>
+              <th @click="sortBy('email')" class="sortable">Correo <SortArrow :dir="sort.key==='email'?sort.dir:undefined"/></th>
+              <th @click="sortBy('phone')" class="sortable">Teléfono <SortArrow :dir="sort.key==='phone'?sort.dir:undefined"/></th>
+              <th @click="sortBy('status')" class="sortable">Perfil <SortArrow :dir="sort.key==='status'?sort.dir:undefined"/></th>
+              <th @click="sortBy('status')" class="sortable">Estado <SortArrow :dir="sort.key==='status'?sort.dir:undefined"/></th>
+             <!--  <th @click="sortBy('source')" class="sortable">Fuente <SortArrow :dir="sort.key==='source'?sort.dir:undefined"/></th> -->
+              <th class="text-right">Acciones</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(row, idx) in paged" :key="row.id">
-              <td><input type="checkbox" v-model="checked" :value="row.id"/></td>
+            <tr v-for="(row) in paged" :key="row.id">
+              <!-- <td><input type="checkbox" v-model="checked" :value="row.id"/></td> -->
               <td>
                 <div class="cell-customer">
                   <Avatar :src="row.avatar" :name="row.name"/>
@@ -46,6 +47,7 @@
               </td>
               <td class="muted">{{ row.email }}</td>
               <td class="muted">{{ row.phone }}</td>
+              <td class="muted">{{ row.perfil_nombre}}</td>
               <td>
                 <span class="pill" :class="row.status.toLowerCase()">
                   <!-- <template v-if="row.badge">
@@ -56,10 +58,10 @@
               </td>
               <!-- <td class="muted">{{ row.source }}</td> -->
               <td class="actions">
-                <button class="icon" title="Details"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5"/><path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-                <button class="icon" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
-                <button class="icon" title="Link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-                <button class="icon danger" title="Delete"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+               <!--  <button class="icon" title="Detalles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5"/><path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> -->
+                <button class="icon" title="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
+                <!-- <button class="icon" title="Vincular"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> -->
+                <button class="icon danger" title="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               </td>
             </tr>
           </tbody>
@@ -67,7 +69,7 @@
       </div>
 
       <footer class="table-footer">
-        <div class="muted">Showing {{ startIndex+1 }} to {{ Math.min(startIndex+pageSize, totalCount) }} of {{ totalCount }} entries</div>
+        <div class="muted">Mostrando {{ startIndex+1 }} a {{ Math.min(startIndex+pageSize, totalCount) }} de {{ totalCount }} registros</div>
         <nav class="pagination">
           <button class="page" :disabled="page===1" @click="page=1">1</button>
           <button class="page" :class="{active: page===2}" :disabled="totalPages<2" @click="page=2">2</button>
@@ -87,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, defineComponent, h, Teleport, onMounted, watch } from 'vue'
+import { computed, ref, defineComponent, h, onMounted, watch } from 'vue'
 import UserCreateModal from '@/components/modals/UserCreateModal.vue'
 import usuarioService, { type Usuario } from '@/services/usuario'
 
@@ -105,14 +107,15 @@ const Avatar = defineComponent({
 const SortArrow = defineComponent({
   props: { dir: String as ()=>'asc'|'desc'|undefined },
   setup(p: { dir?: 'asc'|'desc' }){
-    return () => h('span', { 
-      class: p.dir ? ['sort', p.dir] : 'sort neutral' 
+    return () => h('span', {
+      class: p.dir ? ['sort', p.dir] : 'sort neutral'
     })
   }
 })
 
 /* --- Data --- */
 const usuarios = ref<Usuario[]>([])
+
 const isLoadingUsers = ref(false)
 
 // Convertir usuarios a formato de tabla
@@ -126,7 +129,9 @@ const rows = computed(() => {
     source: 'Direct', // Valor por defecto
     avatar: '',
     username: usuario.username,
-    badge: undefined as string | undefined // Badge opcional
+    badge: undefined as string | undefined ,// Badge opcional
+    perfil_nombre: usuario.perfiles?.[0]?.nombre || '',
+    perfil_id: usuario.perfiles?.[0]?.id || 0,
   }))
 })
 
@@ -134,8 +139,8 @@ const q = ref('')
 const page = ref(1)
 const pageSize = ref(10)
 const sort = ref<{key: string, dir:'asc'|'desc'}>({key:'nombre', dir:'asc'})
-const checked = ref<number[]>([])
-const masterChecked = ref(false)
+/* const checked = ref<number[]>([])
+const masterChecked = ref(false) */
 const showCreateModal = ref(false)
 const totalCount = ref(0)
 
@@ -152,9 +157,9 @@ function sortBy(k: string){
   }
   reloadData()
 }
-function toggleAll(){
+/* function toggleAll(){
   checked.value = masterChecked.value ? paged.value.map((r: any)=>r.id) : []
-}
+} */
 // Cargar usuarios desde la API
 const loadUsers = async () => {
   isLoadingUsers.value = true
@@ -167,6 +172,7 @@ const loadUsers = async () => {
       ordering: ordering
     })
     usuarios.value = response.results
+
     totalCount.value = response.count
   } catch (error) {
     console.error('Error cargando usuarios:', error)
@@ -198,9 +204,10 @@ watch(page, () => {
   loadUsers()
 })
 
-function onAdd(){ 
+function onAdd(){
   showCreateModal.value = true
 }
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function onFilter(){ /* hook to open filters */ }
 function handleUserCreated(user: Usuario){
   console.log('Usuario creado:', user)
@@ -215,21 +222,22 @@ function handleUserCreated(user: Usuario){
 .contacts-wrap{padding:16px}
 .header{display:flex; align-items:center; gap:12px; margin-bottom:12px}
 .header h2{font-size:20px; font-weight:700; color:#111827}
-.header__right{display:flex; align-items:center; gap:10px; margin-left:auto}
-.per-page label{display:flex; align-items:center; gap:8px; color:#6b7280; font-size:13px}
-.per-page select{border:1px solid #e5e7eb; background:#fff; border-radius:8px; padding:6px 8px}
-.search input{border:1px solid #e5e7eb; border-radius:8px; padding:8px 12px; width:240px}
-.btn{display:inline-flex; align-items:center; gap:8px; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer; border:1px solid #e5e7eb}
-.btn .i{width:18px; height:18px}
+.header__right{display:flex; align-items:center; gap:8px; margin-left:auto}
+.per-page label{display:flex; align-items:center; gap:6px; color:#6b7280; font-size:12px}
+.per-page select{border:1px solid #e5e7eb; background:#fff; border-radius:6px; padding:4px 6px; font-size:12px}
+.search input{border:1px solid #e5e7eb; border-radius:6px; padding:6px 10px; width:180px; font-size:13px}
+.btn{display:inline-flex; align-items:center; gap:6px; border-radius:6px; padding:6px 10px; font-weight:600; cursor:pointer; border:1px solid #e5e7eb; font-size:13px}
+.btn .i{width:16px; height:16px}
 .btn.ghost{background:#fff}
 .btn.solid{background:#22c55e; color:#fff; border-color:#22c55e}
+.btn.btn-sm{padding:5px 8px; font-size:12px}
 .spacer{width:8px}
 
 .card{background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden}
 .table-wrap{overflow:auto}
 
 table{width:100%; border-collapse:separate; border-spacing:0}
-thead th{background:#f9fbfd; color:#6b7280; font-weight:700; font-size:13px; text-align:left; padding:14px 16px; border-bottom:1px solid #e5e7eb; position:sticky; top:0}
+thead th{background:#f9fbfd; color:#6b7280; font-weight:700; font-size:12px; text-align:left; padding:10px 12px; border-bottom:1px solid #e5e7eb; position:sticky; top:0}
 th.w-24{width:24px}
 .sortable{cursor:pointer}
 .sort{display:inline-block; width:10px; height:10px; margin-left:6px; vertical-align:middle; position:relative}
@@ -241,25 +249,27 @@ th.w-24{width:24px}
 .sort.desc::before{border-top:6px solid #cbd5e1; top:0}
 .sort.desc::after{border-bottom:6px solid #22c55e; bottom:0}
 
-tbody td{padding:16px; border-bottom:1px solid #e5e7eb; font-size:14px; color:#111827}
+tbody td{padding:10px 12px; border-bottom:1px solid #e5e7eb; font-size:13px; color:#111827}
 .muted{color:#6b7280}
-.cell-customer{display:flex; align-items:center; gap:12px}
-.avatar{width:36px; height:36px; border-radius:50%; background:#e5e7eb; display:grid; place-items:center; font-weight:700; color:#374151; overflow:hidden}
+.cell-customer{display:flex; align-items:center; gap:10px}
+.avatar{width:32px; height:32px; border-radius:50%; background:#e5e7eb; display:grid; place-items:center; font-weight:700; color:#374151; overflow:hidden; font-size:12px}
 .avatar img{width:100%; height:100%; object-fit:cover}
 
-.pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-size:12px; background:#eefdf4; color:#16a34a; border:1px solid #d1fae5}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:999px; font-size:11px; background:#eefdf4; color:#16a34a; border:1px solid #d1fae5}
 .pill.inactive{background:#f4f6fb; color:#6b7280; border-color:#e5e7eb}
 .pill.-tiny{padding:2px 6px; background:#e9f2ff; color:#2563eb; border:0}
 .pill.-tiny.new{background:#e9f2ff; color:#2563eb}
 
-.actions{display:flex; gap:10px; justify-content:flex-end}
-.icon{width:28px; height:28px; display:grid; place-items:center; border-radius:6px; border:1px solid #e5e7eb; background:#fff; color:#64748b}
-.icon:hover{background:#f8fafc}
+.actions{display:flex; gap:6px; justify-content:flex-end}
+.icon{width:24px; height:24px; display:grid; place-items:center; border-radius:4px; border:1px solid #e5e7eb; background:#fff; color:#64748b; cursor:pointer; transition:all 0.2s}
+.icon:hover{background:#f8fafc; border-color:#cbd5e1}
 .icon.danger{color:#ef4444}
+.icon.danger:hover{background:#fef2f2}
 
-.table-footer{display:flex; align-items:center; justify-content:space-between; padding:14px 16px}
-.pagination{display:flex; align-items:center; gap:6px}
-.page{min-width:34px; height:34px; padding:0 10px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; cursor:pointer}
+.table-footer{display:flex; align-items:center; justify-content:space-between; padding:10px 12px; font-size:12px; background:#f9fbfd; border-top:1px solid #e5e7eb}
+.pagination{display:flex; align-items:center; gap:4px}
+.page{min-width:28px; height:28px; padding:0 6px; border-radius:4px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; font-size:12px; transition:all 0.2s}
 .page.active{background:#22c55e; color:#fff; border-color:#22c55e}
 .page:disabled{opacity:.5; cursor:not-allowed}
+.page:hover:not(:disabled){background:#f8fafc}
 </style>

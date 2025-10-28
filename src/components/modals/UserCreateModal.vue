@@ -15,12 +15,12 @@
         <!-- Username -->
           <div class="form-group">
             <label>Username <span style="color: #ef4444;">*</span></label>
-            <input 
-              v-model="formData.username" 
-              type="text" 
-              required 
+            <input
+              v-model="formData.username"
+              type="text"
+              required
               :disabled="isLoading"
-              placeholder="Ingrese el username" 
+              placeholder="Ingrese el username"
             />
             <span v-if="errors.username" class="error-text">{{ errors.username }}</span>
         </div>
@@ -28,12 +28,12 @@
         <!-- Nombre -->
           <div class="form-group">
             <label>Nombre <span style="color: #ef4444;">*</span></label>
-            <input 
-              v-model="formData.nombre" 
-              type="text" 
-              required 
+            <input
+              v-model="formData.nombre"
+              type="text"
+              required
               :disabled="isLoading"
-              placeholder="Ingrese el nombre completo" 
+              placeholder="Ingrese el nombre completo"
             />
             <span v-if="errors.nombre" class="error-text">{{ errors.nombre }}</span>
         </div>
@@ -41,12 +41,12 @@
         <!-- Email -->
           <div class="form-group full-width">
             <label>Email <span style="color: #ef4444;">*</span></label>
-            <input 
-              v-model="formData.email" 
-              type="email" 
-              required 
+            <input
+              v-model="formData.email"
+              type="email"
+              required
               :disabled="isLoading"
-              placeholder="usuario@ejemplo.com" 
+              placeholder="usuario@ejemplo.com"
             />
             <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
         </div>
@@ -55,15 +55,15 @@
           <div class="form-group">
             <label>Contraseña <span style="color: #ef4444;">*</span></label>
             <div class="password-input">
-              <input 
-                v-model="formData.password" 
-                :type="showPassword ? 'text' : 'password'" 
+              <input
+                v-model="formData.password"
+                :type="showPassword ? 'text' : 'password'"
                 required
                 :disabled="isLoading"
-                placeholder="Ingrese la contraseña" 
+                placeholder="Ingrese la contraseña"
               />
-              <button 
-                type="button" 
+              <button
+                type="button"
                 @click="showPassword = !showPassword"
                 class="password-toggle"
               :disabled="isLoading"
@@ -86,15 +86,15 @@
           <div class="form-group">
             <label>Confirmar Contraseña <span style="color: #ef4444;">*</span></label>
             <div class="password-input">
-              <input 
+              <input
                 v-model="formData.password_confirm"
-                :type="showPasswordConfirm ? 'text' : 'password'" 
-                required 
+                :type="showPasswordConfirm ? 'text' : 'password'"
+                required
                 :disabled="isLoading"
-                placeholder="Confirme la contraseña" 
+                placeholder="Confirme la contraseña"
               />
-              <button 
-                type="button" 
+              <button
+                type="button"
                 @click="showPasswordConfirm = !showPasswordConfirm"
                 class="password-toggle"
                 :disabled="isLoading"
@@ -115,9 +115,9 @@
           <!-- Perfil -->
           <div class="form-group full-width">
             <label>Perfil <span style="color: #ef4444;">*</span></label>
-            <select 
-              v-model="selectedPerfil" 
-              required 
+            <select
+              v-model="selectedPerfil"
+              required
               :disabled="isLoading"
             >
               <option value="">Seleccionar perfil</option>
@@ -131,9 +131,9 @@
         <!-- Estado -->
           <div class="form-group full-width">
             <label class="checkbox-label">
-              <input 
-                v-model="formData.estado" 
-                type="checkbox" 
+              <input
+                v-model="formData.estado"
+                type="checkbox"
                 :disabled="isLoading"
               />
               <span>Usuario activo</span>
@@ -170,6 +170,7 @@ import { ref, reactive, watch, onMounted } from 'vue'
 import usuarioService, { type UsuarioCreate } from '@/services/usuario'
 import perfilService, { type Perfil } from '@/services/perfil'
 import { toRaw } from 'vue'
+import { agentService } from '@/services'
 
 interface Props {
   open: boolean
@@ -320,6 +321,8 @@ const handleSubmit = async () => {
     return
   }
 
+  const perfilSolicitante = perfiles.value.find(perfil => perfil.nombre === 'Agente')
+
   isLoading.value = true
   errors.general = ''
   successMessage.value = ''
@@ -327,7 +330,7 @@ const handleSubmit = async () => {
   try {
     // Crear usuario
     const newUser = await usuarioService.create(formData)
-    
+
     // Asignar perfil al usuario
     if (selectedPerfil.value) {
       await perfilService.assignToUser({
@@ -335,7 +338,9 @@ const handleSubmit = async () => {
         perfil: selectedPerfil.value as number
       })
     }
-    
+    if (perfilSolicitante?.id === selectedPerfil.value) {
+      await agentService.create(newUser.id as number)
+    }
     successMessage.value = 'Usuario creado exitosamente'
 
     // Emit created event
@@ -637,11 +642,11 @@ const handleClose = () => {
   .form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .form-group.full-width {
     grid-column: 1;
   }
-  
+
   .modal {
     margin: 10px;
     max-height: calc(100vh - 20px);

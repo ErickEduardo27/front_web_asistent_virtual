@@ -93,6 +93,16 @@ const router = createRouter({
       }
     },
     {
+      path: '/tickets-agente',
+      name: 'tickets-agente',
+      component: () => import('../views/TicketsAgenteView.vue'),
+      meta: {
+        layout: 'dashboard',
+        requiresAuth: true,
+        title: 'Bandejas de tickets Agente'
+      }
+    },
+    {
       path: '/chat',
       name: 'chat',
       component: () => import('../views/ChatView.vue'),
@@ -157,6 +167,16 @@ const router = createRouter({
       path: '/ticket/:id',
       name: 'ticket-detail',
       component: () => import('../views/ticketdetailView.vue'),
+      meta: {
+        layout: 'dashboard',
+        requiresAuth: true,
+        title: 'Detalle del Ticket'
+      }
+    },
+    {
+      path: '/ticket/:id',
+      name: 'ticket-detail-agente',
+      component: () => import('../views/ticketdetailAgenteView.vue'),
       meta: {
         layout: 'dashboard',
         requiresAuth: true,

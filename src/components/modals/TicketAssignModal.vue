@@ -22,38 +22,7 @@
               </option>
             </select>
           </div>
-
-          <!-- <div class="form-group">
-            <label>Cambiar Estado</label>
-            <select v-model="form.status">
-              <option value="">Mantener estado actual</option>
-              <option value="Nuevo">Nuevo</option>
-              <option value="En proceso">En proceso</option>
-              <option value="Resuelto">Resuelto</option>
-              <option value="Cerrado">Cerrado</option>
-              <option value="Cancelado">Cancelado</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Cambiar Prioridad</label>
-            <select v-model="form.priority">
-              <option value="">Mantener prioridad actual</option>
-              <option v-for="priority in priorities" :key="priority.id" :value="priority.id">
-                {{ priority.name }}
-              </option>
-            </select>
-          </div> -->
         </div>
-
-        <!-- <div class="form-group">
-          <label>Comentario de Asignación (Opcional)</label>
-          <textarea 
-            v-model="form.comment" 
-            rows="3" 
-            placeholder="Agregar comentario sobre la asignación..."
-          ></textarea>
-        </div> -->
 
         <div class="modal-actions">
           <button type="button" class="btn ghost" @click="closeModal">
@@ -76,6 +45,7 @@ import type { Team, Priority, Agent, Ticket } from '@/types/tickets'
 import type { Usuario } from '@/services/usuario'
 import { HistoryTicketService } from '@/services/history-ticket'
 import { useAuthStore } from '@/stores/auth'
+import { TicketService } from '@/services/ticket'
 
 // Props
 interface Props {
@@ -174,9 +144,6 @@ const assignTicket = async () => {
   try {
     if (!props.ticket?.id) return
 
-    const assignData = {
-      agent: form.agent
-    }
      //Obtener el id del estado inicial
      try {
       const ticketStatus = await ticketStatusService.getActive()
@@ -184,6 +151,12 @@ const assignTicket = async () => {
       if (ticketStatusInitial) ticketStatusId = ticketStatusInitial.id
     } catch (error) {
       console.warn('No se pudo obtener el estado inicial')
+    }
+
+    
+    const assignData = {
+      agent: form.agent,
+      status: ticketStatusId
     }
 
     const assignedTicket = await ticketService.assign(props.ticket.id, assignData)
