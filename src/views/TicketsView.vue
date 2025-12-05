@@ -1,67 +1,3 @@
-<!-- <template>
-
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <h1 class="h3 mb-0">Bandejas de Ticketsss</h1>
-          <button class="btn btn-primary">
-            <i class="bi bi-plus-circle me-2"></i>
-            Nuevo Ticket
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-4">
-                <div class="card border-primary">
-                  <div class="card-body text-center">
-                    <i class="bi bi-inbox display-4 text-primary mb-3"></i>
-                    <h5>Pendientes</h5>
-                    <h2 class="text-primary">24</h2>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="card border-warning">
-                  <div class="card-body text-center">
-                    <i class="bi bi-clock display-4 text-warning mb-3"></i>
-                    <h5>En Proceso</h5>
-                    <h2 class="text-warning">12</h2>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="card border-success">
-                  <div class="card-body text-center">
-                    <i class="bi bi-check-circle display-4 text-success mb-3"></i>
-                    <h5>Resueltos</h5>
-                    <h2 class="text-success">156</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script setup lang="ts">
-// Component logic here
-</script>
-
-<style scoped>
-.card {
-  border-radius: 0.75rem;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-}
-</style>
- -->
-
-
  <template>
   <section class="tickets-wrap">
     <!-- Header controls -->
@@ -70,7 +6,6 @@
       <div class="ws-status" :class="connectionStatus">
         <span class="ws-indicator"></span>
         <span class="ws-text">{{ connectionStatus === 'connected' ? 'Conectado' : connectionStatus === 'connecting' ? 'Conectando...' : 'Desconectado' }}</span>
-        <span class="ws-text">{{ connectionStatus}}</span>
       </div>
       <div class="header__right">
         <label class="per-page">
@@ -305,7 +240,19 @@ function sortBy(k: keyof Ticket){
 }
 /* function toggleAll(){ checked.value = masterChecked.value ? paged.value.map((r: any)=>r.id) : [] } */
 function priorityClass(p:string){ return p.toLowerCase() }
-function statusClass(s:string){ return s.toLowerCase() }
+function statusClass(s:string){
+  const status = s.toLowerCase().trim()
+  const statusMap: { [key: string]: string } = {
+    'nuevo': 'nuevo',
+    'asignado': 'asignado',
+    'en proceso': 'en-proceso',
+    'en espera': 'en-espera',
+    'resuelto': 'resuelto',
+    'cerrado': 'cerrado',
+    'cancelado': 'cancelado'
+  }
+  return statusMap[status] || status
+}
 function isOverdue(ts:number){ return ts < Date.now() }
 function fmt(ts:number){ return new Date(ts).toLocaleString() }
 function ago(ts:number){
@@ -520,6 +467,14 @@ tbody td{padding:10px 16px; border-bottom:1px solid #e5e7eb; font-size:14px; col
 .pill.status.pending{background:#fff7ed; color:#d97706; border-color:#ffedd5}
 .pill.status.resolved{background:#eefdf4; color:#16a34a; border-color:#d1fae5}
 .pill.status.closed{background:#f4f6fb; color:#6b7280; border-color:#e5e7eb}
+/* Status colors for Spanish status names */
+.pill.status.nuevo{background:#e0f2fe; color:#0284c7; border-color:#bae6fd}
+.pill.status.asignado{background:#fce7f3; color:#be185d; border-color:#fbcfe8}
+.pill.status.en-proceso{background:#fef08a; color:#a16207; border-color:#fed7aa}
+.pill.status.en-espera{background:#fcd34d; color:#92400e; border-color:#fce7ac}
+.pill.status.resuelto{background:#eefdf4; color:#16a34a; border-color:#d1fae5}
+.pill.status.cerrado{background:#f3f4f6; color:#6b7280; border-color:#e5e7eb}
+.pill.status.cancelado{background:#fee2e2; color:#b91c1c; border-color:#fecaca}
 .pill.sla{background:#f4f6fb; color:#475569; border-color:#e5e7eb}
 .pill.sla.overdue{background:#fff1f2; color:#e11d48; border-color:#ffe4e6;border-radius:999px;}
 

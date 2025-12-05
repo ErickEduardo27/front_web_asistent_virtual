@@ -4,16 +4,17 @@ import type { ChatMessage, PaginatedResponse, PaginationParams } from '@/types/t
 export interface CreateChatMessageRequest {
     session: string
     direction: 'in' | 'out'
-    text: string
+    message: string
     payload?: Record<string, any>
     provider_message_id?: string
     intent?: string
     entities?: Record<string, any>
     related_ticket?: string
+    sender?: string
 }
 
 export class ChatMessageService {
-    private endpoint = '/chat-messages'
+    private endpoint = '/mensajes-chat'
 
     // Listar mensajes de una sesión
     async getBySession(sessionId: string, params?: PaginationParams): Promise<PaginatedResponse<ChatMessage>> {
@@ -27,7 +28,7 @@ export class ChatMessageService {
 
     // Crear nuevo mensaje
     async create(data: CreateChatMessageRequest): Promise<ChatMessage> {
-        return api.post(this.endpoint, data)
+        return api.post(`${this.endpoint}/`, data)
     }
 
     // Actualizar mensaje

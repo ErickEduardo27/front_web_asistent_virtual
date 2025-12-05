@@ -27,9 +27,9 @@
             <div class="d-flex align-items-start justify-content-between">
               <div>
                 <div class="text-uppercase small text-muted">Tiempo Promedio de Resolución</div>
-                <div class="display-6 fw-bold">04:32 h</div>
+                <div class="display-6 fw-bold">{{ tiempoResolucion.tiempo_promedio_resolucion ? tiempoResolucion.tiempo_promedio_resolucion : '00:00 h'}}</div>
                 <div class="small text-success d-flex align-items-center gap-1">
-                  <i class="bi bi-caret-up-fill"></i> -9.1% (más rápido)
+                  <i class="bi bi-caret-up-fill"></i> {{tiempoResolucion.variacion_porcentual}}% ({{ tiempoResolucion.tendencia}})
                 </div>
               </div>
               <div class="kpi-icon bg-primary-subtle text-primary">
@@ -81,19 +81,19 @@
         <div class="card h-100">
           <div class="card-body d-flex flex-column">
             <div class="d-flex align-items-center justify-content-between mb-3">
-              <h6 class="mb-0 fw-semibold">Nuevos Solicitantes</h6>
-              <span class="badge rounded-pill bg-success-subtle text-success-emphasis">+18</span>
+              <h6 class="mb-0 fw-semibold">Nuevos Tickets</h6>
+              <!-- <span class="badge rounded-pill bg-success-subtle text-success-emphasis">+18</span> -->
             </div>
             <div class="d-flex align-items-center mb-3">
-              <div class="display-6 fw-bold me-2">1,026</div>
-              <div class="avatar-stack ms-auto">
+              <div class="display-6 fw-bold me-2">{{ totalTicketsSemana }}</div>
+              <!-- <div class="avatar-stack ms-auto">
                 <img v-for="n in 4" :key="n" class="avatar" :src="'https://i.pravatar.cc/36?img='+ (20+n)" />
-              </div>
+              </div> -->
             </div>
             <apexchart type="bar" height="210" :options="barOpts" :series="barSeries" />
-            <div class="mt-auto d-grid">
+           <!--  <div class="mt-auto d-grid">
               <button class="btn btn-primary rounded-pill">Ver detalle <i class="bi bi-arrow-right-short"></i></button>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -111,18 +111,18 @@
                   <tr class="small text-muted">
                     <th>Categoría</th>
                     <th>Tickets</th>
-                    <th>% SLA Cumplido</th>
+                    <th>Porcentaje</th>
                     <th>T. Promedio</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(row, i) in categorias" :key="i">
                     <td class="d-flex align-items-center gap-2">
-                      <img :src="row.icon" width="20" height="20" /> {{ row.name }}
+                       {{ row.subconsulta_nombre }}
                     </td>
-                    <td>{{ row.tickets }}</td>
-                    <td>{{ row.sla }}</td>
-                    <td>{{ row.tprom }}</td>
+                    <td>{{ row.cantidad_tickets }}</td>
+                    <td>{{ row.porcentaje }}%</td>
+                    <td>{{ row.tiempo_promedio_resolucion }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -139,7 +139,7 @@
               <table class="table align-middle mb-0">
                 <thead>
                   <tr class="small text-muted">
-                    <th>Estado / Prioridad</th>
+                    <th>Estado</th>
                     <th>Tickets</th>
                     <th>Prev.Period</th>
                     <th>% Cambio</th>
@@ -148,13 +148,13 @@
                 <tbody>
                   <tr v-for="(row, i) in resumen" :key="i">
                     <td>
-                      <a href="#" class="text-decoration-none">{{ row.channel }}</a><br>
+                      <a href="#" class="text-decoration-none">{{ row.estados }}</a><br>
                       <small class="text-muted">Última actualización – 13min <i class="bi bi-arrow-repeat ms-1"></i></small>
                     </td>
-                    <td>{{ row.tickets }}</td>
-                    <td>{{ row.prev }}</td>
-                    <td :class="row.change.startsWith('-') ? 'text-danger' : 'text-success'">
-                      {{ row.change }} <i :class="row.change.startsWith('-') ? 'bi bi-caret-down-fill' : 'bi bi-caret-up-fill'"></i>
+                    <td>{{ row.cantidad_actual }}</td>
+                    <td>{{ row.cantidad_anterior }}</td>
+                    <td :class="row.variacion_porcentual.startsWith('-') ? 'text-danger' : 'text-success'">
+                      {{ row.variacion_porcentual }} <i :class="row.variacion_porcentual.startsWith('-') ? 'bi bi-caret-down-fill' : 'bi bi-caret-up-fill'"></i>
                     </td>
                   </tr>
                 </tbody>
@@ -166,7 +166,7 @@
     </div>
 
     <!-- Donut semicircular + mapa (mock) -->
-    <div class="row g-3 mt-1">
+    <!-- <div class="row g-3 mt-1">
       <div class="col-12 col-xl-6">
         <div class="card">
           <div class="card-body">
@@ -208,7 +208,7 @@
 
             <div class="row g-3">
               <div class="col-12 col-lg-7">
-                <!-- Mock map (imagen) -->
+
                 <img class="img-fluid rounded-3 border" src="https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?q=80&w=1200&auto=format&fit=crop" alt="map" />
               </div>
               <div class="col-12 col-lg-5">
@@ -228,7 +228,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- Métricas adicionales -->
     <div class="row g-3 mt-1">
@@ -242,18 +242,18 @@
                   <tr class="small text-muted">
                     <th>Responsable</th>
                     <th>Pendientes</th>
-                    <th>% SLA Cumplido</th>
+                    <th>Resueltos</th>
                     <th>T. Promedio</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(r, i) in responsables" :key="i">
                     <td class="d-flex align-items-center gap-2">
-                      <img :src="r.avatar" width="24" height="24" class="rounded-circle" /> {{ r.name }}
+                      <img :src="r.avatar" width="24" height="24" class="rounded-circle" /> {{ r.agente }}
                     </td>
-                    <td>{{ r.pendientes }}</td>
-                    <td>{{ r.sla }}</td>
-                    <td>{{ r.tprom }}</td>
+                    <td>{{ r.tickets_pendientes }}</td>
+                    <td>{{ r.tickets_resueltos }}</td>
+                    <td>{{ r.tiempo_promedio_resolucion }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -268,7 +268,7 @@
     <div class="card">
       <div class="card-body">
         <div class="d-flex align-items-center justify-content-between mb-3">
-          <h6 class="mb-0 fw-semibold">Cumplimiento de SLA por Sede</h6>
+          <h6 class="mb-0 fw-semibold">Tickets por sede</h6>
           <button class="btn btn-sm btn-light rounded-pill px-3">
             <i class="bi bi-calendar-event me-1"></i> Hoy
           </button>
@@ -331,7 +331,7 @@
     </div>
   </div>
 </div>
-      <div class="col-12 col-xl-6">
+      <!-- <div class="col-12 col-xl-6">
         <div class="card">
           <div class="card-body">
             <h6 class="fw-semibold mb-3">Top Temas y Alertas SLA</h6>
@@ -356,7 +356,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
   </div>
@@ -377,6 +377,19 @@ const ticketsTotalsMes = ref({
   variacion_percent: null as number | null,
 })
 
+const tiempoResolucion = ref({
+  tiempo_promedio_resolucion: '04:32 h',
+  variacion_porcentual: -9.1,
+  tendencia: 'más rápido'
+})
+
+const ticketsSemana = ref([18, 26, 32, 41, 38, 36, 28])
+const ticketsPorEstado = ref([])
+const subconsultas = ref([])
+const rendimientoAgentes = ref([])
+const totalTicketsSemana = ref(0)
+
+
 // WebSocket connection
 const {
   lastMessage,
@@ -385,7 +398,7 @@ const {
 } = useWebSocket(API_CONFIG.WS_ENDPOINTS.TICKETS)
 
 onMounted(() => {
-  getTickets()
+  /* loadAllDashboardData() */
   // Connect to WebSocket
   connectWs()
 })
@@ -399,7 +412,7 @@ onUnmounted(() => {
 // WebSocket message handling
 watch(lastMessage, (message) => {
   if (!message) return
-  getTickets()
+  loadAllDashboardData()
 })
 
 const getTickets = async () => {
@@ -407,6 +420,81 @@ const getTickets = async () => {
   ticketsTotalsMes.value = response
   console.log(response)
 }
+
+
+const getTiempoResolucionData = async () => {
+  try {
+    const response = await DashboardService.getTiempoResolucion()
+    tiempoResolucion.value = response
+  } catch (error) {
+    console.error('Error fetching tiempo resolucion:', error)
+  }
+}
+
+const getTicketsMensualesData = async () => {
+  try {
+    const response = await DashboardService.getTicketsMensualesAbiertoCerrado()
+    areaSeries.value = [
+      { name: 'Abiertos', data: response.data_abiertos || [] },
+      { name: 'Cerrados', data: response.data_cerrados || [] }
+    ]
+  } catch (error) {
+    console.error('Error fetching tickets mensuales:', error)
+  }
+}
+
+const getTicketsSemanaData = async () => {
+  try {
+    const response = await DashboardService.getTicketsSemanaActual()
+    const ticketsData = response.data_tickets || []
+    barSeries.value = [{ name: 'Nuevos solicitantes', data: ticketsData }]
+    // Sumar los valores de data_tickets
+    totalTicketsSemana.value = ticketsData.reduce((sum:any, val:any) => sum + val, 0)
+  } catch (error) {
+    console.error('Error fetching tickets semana:', error)
+  }
+}
+
+const getTicketsPorEstadoData = async () => {
+  try {
+    const response = await DashboardService.getTicketsPorEstado()
+    resumen.value = response || []
+    console.log(resumen.value)
+  } catch (error) {
+    console.error('Error fetching tickets por estado:', error)
+  }
+}
+
+const getSubconsultasData = async () => {
+  try {
+    const response = await DashboardService.getSubconsultasCantidad()
+    categorias.value =  response ? response : []
+  } catch (error) {
+    console.error('Error fetching subconsultas:', error)
+  }
+}
+
+const getRendimientoAgentesData = async () => {
+  try {
+    const response = await DashboardService.getRendimientoAgentes()
+    responsables.value = response || []
+  } catch (error) {
+    console.error('Error fetching rendimiento agentes:', error)
+  }
+}
+
+const loadAllDashboardData = async () => {
+  await Promise.all([
+    getTickets(),
+    getTiempoResolucionData(),
+    getTicketsMensualesData(),
+    getTicketsSemanaData(),
+    getTicketsPorEstadoData(),
+    getSubconsultasData(),
+    getRendimientoAgentesData()
+  ])
+}
+
 
 /* Area chart - Abiertos vs Cerrados */
 const areaSeries = ref([
@@ -436,20 +524,16 @@ const barOpts = ref({
 
 /* Tabla: categorías */
 const categorias = ref([
-  { icon: 'https://www.svgrepo.com/show/533571/receipt.svg', name: 'Boletas y Pagos', tickets: '1,085 (33%)', sla: '95.2%', tprom: '3h 40m' },
-  { icon: 'https://www.svgrepo.com/show/520817/plane.svg', name: 'Vacaciones y Permisos', tickets: '745 (23%)', sla: '97.4%', tprom: '2h 55m' },
-  { icon: 'https://www.svgrepo.com/show/532580/certificate.svg', name: 'Constancias Laborales', tickets: '612 (19%)', sla: '92.8%', tprom: '6h 10m' },
-  { icon: 'https://www.svgrepo.com/show/532033/heart-pulse.svg', name: 'Beneficios / EPS', tickets: '389 (12%)', sla: '89.6%', tprom: '8h 05m' },
-  { icon: 'https://www.svgrepo.com/show/533278/chat-dots.svg', name: 'Clima / Sugerencias', tickets: '409 (13%)', sla: '94.1%', tprom: '5h 20m' },
+  { icon: 'https://www.svgrepo.com/show/533571/receipt.svg', subconsulta_nombre: 'Boletas y Pagos', cantidad_tickets: '1,085 (33%)', porcentaje: '95.2%', tiempo_promedio_resolucion: '3h 40m' }
 ])
 
 /* Tabla: resumen operativo (estado / prioridad) */
 const resumen = ref([
-  { channel: 'Abiertos', tickets: '840', prev: '912', change: '-7.9%' },
-  { channel: 'En proceso', tickets: '415', prev: '370', change: '+12.2%' },
-  { channel: 'Cerrados', tickets: '1,985', prev: '1,836', change: '+8.1%' },
-  { channel: 'Urgente', tickets: '42', prev: '41', change: '+2.4%' },
-  { channel: 'Alta prioridad', tickets: '268', prev: '299', change: '-10.4%' },
+  { estados: 'Abiertos', cantidad_actual: '840', cantidad_anterior: '912', variacion_porcentual: '-7.9%' },
+  { estados: 'En proceso', cantidad_actual: '415', cantidad_anterior: '370', variacion_porcentual: '+12.2%' },
+  { estados: 'Cerrados', cantidad_actual: '1,985', cantidad_anterior: '1,836', variacion_porcentual: '+8.1%' },
+  { estados: 'Urgente', cantidad_actual: '42', cantidad_anterior: '41', variacion_porcentual: '+2.4%' },
+  { estados: 'Alta prioridad', cantidad_actual: '268', cantidad_anterior: '299', variacion_porcentual: '-10.4%' },
 ])
 
 /* Sedes / regiones */
@@ -462,10 +546,10 @@ const sedes = ref([
 
 /* Métricas adicionales */
 const responsables = ref([
-  { avatar: 'https://i.pravatar.cc/40?img=12', name: 'A. Gómez', pendientes: 46, sla: '93%', tprom: '3h 12m' },
-  { avatar: 'https://i.pravatar.cc/40?img=22', name: 'B. Rojas', pendientes: 38, sla: '95%', tprom: '2h 48m' },
-  { avatar: 'https://i.pravatar.cc/40?img=32', name: 'C. Torres', pendientes: 29, sla: '88%', tprom: '6h 05m' },
-  { avatar: 'https://i.pravatar.cc/40?img=42', name: 'D. Silva', pendientes: 27, sla: '97%', tprom: '2h 20m' },
+  { avatar: 'https://i.pravatar.cc/40?img=12', agente: 'A. Gómez', tickets_pendientes: 46, tickets_resueltos: '93%', tiempo_promedio_resolucion: '3h 12m' },
+  { avatar: 'https://i.pravatar.cc/40?img=22', agente: 'B. Rojas', tickets_pendientes: 38, tickets_resueltos: '95%', tiempo_promedio_resolucion: '2h 48m' },
+  { avatar: 'https://i.pravatar.cc/40?img=32', agente: 'C. Torres', tickets_pendientes: 29, tickets_resueltos: '88%', tiempo_promedio_resolucion: '6h 05m' },
+  { avatar: 'https://i.pravatar.cc/40?img=42', agente: 'D. Silva', tickets_pendientes: 27, tickets_resueltos: '97%', tiempo_promedio_resolucion: '2h 20m' },
 ])
 
 const topTemas = ref([

@@ -14,9 +14,9 @@
             <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
-            <input 
-              v-model="form.phone" 
-              type="tel" 
+            <input
+              v-model="form.phone"
+              type="tel"
               placeholder="Ej: 987654321"
               :class="{ error: errors.phone }"
             />
@@ -33,8 +33,8 @@
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            <select 
-              v-model="form.team" 
+            <select
+              v-model="form.team"
               :class="{ error: errors.team }"
             >
               <option value="">Seleccionar equipo</option>
@@ -58,15 +58,15 @@
         </svg>
         ¿Qué tipo de consulta necesitas?
       </h2>
-      
+
       <div v-if="loadingConsultas" class="loading-state">
         <div class="spinner"></div>
         <p>Cargando consultas...</p>
       </div>
 
       <div v-else class="cards-grid">
-        <div 
-          v-for="consulta in consultas" 
+        <div
+          v-for="consulta in consultas"
           :key="consulta.id"
           class="consulta-card"
           :class="{ selected: form.consulta === consulta.id }"
@@ -97,7 +97,7 @@
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
-          Especifica tu consulta
+          Selecciona el detalle
         </h2>
 
         <div v-if="loadingSubConsultas" class="loading-state">
@@ -106,8 +106,8 @@
         </div>
 
         <div v-else class="cards-grid subconsultas-grid">
-          <div 
-            v-for="subConsulta in subConsultas" 
+          <div
+            v-for="subConsulta in subConsultas"
             :key="subConsulta.id"
             class="subconsulta-card"
             :class="{ selected: form.subConsulta === subConsulta.id }"
@@ -138,11 +138,11 @@
             <line x1="16" y1="17" x2="8" y2="17"/>
             <polyline points="10 9 9 9 8 9"/>
           </svg>
-          Describe tu problema (Opcional)
+          Describe tu consulta o solicitud
         </h2>
 
-        <textarea 
-          v-model="form.description" 
+        <textarea
+          v-model="form.description"
           placeholder="Proporciona más detalles sobre tu consulta..."
           rows="4"
           class="description-textarea"
@@ -152,16 +152,16 @@
 
     <!-- Botones de acción -->
     <div class="actions-section">
-      <button 
-        type="button" 
-        class="btn btn-secondary" 
+      <button
+        type="button"
+        class="btn btn-secondary"
         @click="resetForm"
       >
         Cancelar
       </button>
-      <button 
-        type="button" 
-        class="btn btn-primary" 
+      <button
+        type="button"
+        class="btn btn-primary"
         @click="createTicket"
         :disabled="!canSubmit || loading"
       >
@@ -197,15 +197,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
 import { ticketService, teamService, consultaService, subConsultaService, channelService, ticketStatusService } from '@/services'
 import type { Team, Consulta, SubConsulta } from '@/types/tickets'
 import { useAuthStore } from '@/stores/auth'
-import { TicketStatusService } from '@/services/ticket-status'
 import { HistoryTicketService } from '@/services/history-ticket'
 
-const router = useRouter()
 
 const authStore = useAuthStore()
 const userId = authStore.user?.id
@@ -269,7 +266,7 @@ const loadConsultas = async () => {
 const selectConsulta = async (consultaId: number) => {
   form.value.consulta = consultaId
   form.value.subConsulta = null
-  
+
   // Cargar subconsultas
   loadingSubConsultas.value = true
   try {
@@ -314,19 +311,19 @@ const createTicket = async () => {
     let ticketStatusId = 1
     try {
       const channels = await channelService.getActive()
-      const webChannel = channels.find((c: any) => c.code === 'Web')
+      const webChannel = channels.find((c) => c.code === 'Web')
       if (webChannel) channelId = webChannel.id
     } catch (error) {
-      console.warn('No se pudo obtener el canal')
+      console.warn('No se pudo obtener el canal',error)
     }
 
     //Obtener el id del estado inicial
     try {
       const ticketStatus = await ticketStatusService.getActive()
-      const ticketStatusInitial = ticketStatus.find((c: any) => c.name === 'Nuevo')
+      const ticketStatusInitial = ticketStatus.find((c) => c.name === 'Nuevo')
       if (ticketStatusInitial) ticketStatusId = ticketStatusInitial.id
     } catch (error) {
-      console.warn('No se pudo obtener el estado inicial')
+      console.warn('No se pudo obtener el estado inicial',error)
     }
 
     // Obtener la subconsulta seleccionada para usar su nombre como título
@@ -358,7 +355,7 @@ const createTicket = async () => {
       justificacion: '',
       cambiado_por_id: userId || 0
     })
-    
+
     showSuccessModal.value = true
   } catch (error) {
     console.error('Error creando ticket:', error)

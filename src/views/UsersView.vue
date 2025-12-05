@@ -1,4 +1,4 @@
-<template>
+﻿<template>
  <section class="contacts-wrap">
    <header class="header">
      <h2>Usuarios</h2>
@@ -10,7 +10,7 @@
              <option :value="25">25</option>
              <option :value="50">50</option>
            </select>
-           registros por página
+           registros por pÃ¡gina
          </label>
        </div>
        <div class="spacer"/>
@@ -29,7 +29,7 @@
               <!-- <th class="w-24"><input type="checkbox" v-model="masterChecked" @change="toggleAll"/></th> -->
               <th @click="sortBy('name')" class="sortable">Nombre <SortArrow :dir="sort.key==='name'?sort.dir:undefined"/></th>
               <th @click="sortBy('email')" class="sortable">Correo <SortArrow :dir="sort.key==='email'?sort.dir:undefined"/></th>
-              <th @click="sortBy('phone')" class="sortable">Teléfono <SortArrow :dir="sort.key==='phone'?sort.dir:undefined"/></th>
+              <th @click="sortBy('phone')" class="sortable">TelÃ©fono <SortArrow :dir="sort.key==='phone'?sort.dir:undefined"/></th>
               <th @click="sortBy('status')" class="sortable">Perfil <SortArrow :dir="sort.key==='status'?sort.dir:undefined"/></th>
               <th @click="sortBy('status')" class="sortable">Estado <SortArrow :dir="sort.key==='status'?sort.dir:undefined"/></th>
              <!--  <th @click="sortBy('source')" class="sortable">Fuente <SortArrow :dir="sort.key==='source'?sort.dir:undefined"/></th> -->
@@ -59,8 +59,12 @@
               <!-- <td class="muted">{{ row.source }}</td> -->
               <td class="actions">
                <!--  <button class="icon" title="Detalles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5"/><path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> -->
-                <button class="icon" title="Editar"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
+                <button class="icon" title="Editar" @click="handleEdit(row)"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></svg></button>
                 <!-- <button class="icon" title="Vincular"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> -->
+                <button class="icon" :title="row.status === 'Active' ? 'Desactivar' : 'Activar'" @click="handleToggleStatus(row)" :class="{ danger: row.status === 'Active' }">
+                  <svg v-if="row.status === 'Active'" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <svg v-else viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
                 <button class="icon danger" title="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               </td>
             </tr>
@@ -73,7 +77,7 @@
         <nav class="pagination">
           <button class="page" :disabled="page===1" @click="page=1">1</button>
           <button class="page" :class="{active: page===2}" :disabled="totalPages<2" @click="page=2">2</button>
-          <button class="page next" :disabled="page===totalPages" @click="page = Math.min(totalPages, page+1)">›</button>
+          <button class="page next" :disabled="page===totalPages" @click="page = Math.min(totalPages, page+1)">â€º</button>
         </nav>
       </footer>
     </div>
@@ -85,6 +89,25 @@
       @created="handleUserCreated"
     />
   </Teleport>
+  <!-- User Edit Modal -->
+  <Teleport to="body">
+    <UserEditModal
+      :open="showEditModal"
+      @update:open="showEditModal = $event"
+      @updated="handleUserUpdated"
+      :user="selectedUser"
+    />
+  </Teleport>
+  <!-- User Status Confirm Modal -->
+  <Teleport to="body">
+    <UserStatusConfirmModal
+      :isOpen="showStatusConfirmModal"
+      :userName="selectedUser?.nombre || 'Usuario'"
+      :isActivating="selectedUser?.estado === false"
+      @confirm="handleStatusConfirmAction"
+      @cancel="showStatusConfirmModal = false"
+    />
+  </Teleport>
   </section>
 </template>
 
@@ -92,6 +115,8 @@
 import { computed, ref, defineComponent, h, onMounted, watch } from 'vue'
 import UserCreateModal from '@/components/modals/UserCreateModal.vue'
 import usuarioService, { type Usuario } from '@/services/usuario'
+import UserStatusConfirmModal from '@/components/modals/UserStatusConfirmModal.vue'
+import UserEditModal from '@/components/modals/UserEditModal.vue'
 
 /* --- Small presentational components --- */
 const Avatar = defineComponent({
@@ -124,7 +149,7 @@ const rows = computed(() => {
     id: usuario.id,
     name: usuario.nombre,
     email: usuario.email,
-    phone: '', // No hay teléfono en el modelo de usuario
+    phone: '', // No hay telÃ©fono en el modelo de usuario
     status: usuario.estado ? 'Active' : 'Inactive',
     source: 'Direct', // Valor por defecto
     avatar: '',
@@ -143,8 +168,11 @@ const sort = ref<{key: string, dir:'asc'|'desc'}>({key:'nombre', dir:'asc'})
 const masterChecked = ref(false) */
 const showCreateModal = ref(false)
 const totalCount = ref(0)
+const showEditModal = ref(false)
+const selectedUser = ref<Usuario | null>(null)
+const showStatusConfirmModal = ref(false)
 
-// Paginación del lado del servidor
+// PaginaciÃ³n del lado del servidor
 const totalPages = computed(()=> Math.max(1, Math.ceil(totalCount.value / pageSize.value)))
 const startIndex = computed(()=> (page.value-1)*pageSize.value)
 const paged = computed(()=> rows.value)
@@ -183,7 +211,7 @@ const loadUsers = async () => {
   }
 }
 
-// Recargar datos (resetear página a 1)
+// Recargar datos (resetear pÃ¡gina a 1)
 const reloadData = () => {
   page.value = 1
   loadUsers()
@@ -199,7 +227,7 @@ watch([q, pageSize], () => {
   reloadData()
 })
 
-// Watch para recargar cuando cambie la página
+// Watch para recargar cuando cambie la pÃ¡gina
 watch(page, () => {
   loadUsers()
 })
@@ -213,6 +241,42 @@ function handleUserCreated(user: Usuario){
   console.log('Usuario creado:', user)
   // Recargar la lista completa desde el servidor
   reloadData()
+}
+function handleUserUpdated(user: Usuario){
+  console.log('Usuario actualizado:', user)
+  // Recargar la lista completa desde el servidor
+  reloadData()
+}
+function handleEdit(row: any)  // eslint-disable-line @typescript-eslint/no-explicit-any
+{
+  const usuario = usuarios.value.find(u => u.id === row.id)
+  if (usuario) {
+    selectedUser.value = usuario
+    showEditModal.value = true
+  }
+}
+function handleToggleStatus(row: any)  // eslint-disable-line @typescript-eslint/no-explicit-any
+{
+  const usuario = usuarios.value.find(u => u.id === row.id)
+  if (usuario) {
+    selectedUser.value = usuario
+    showStatusConfirmModal.value = true
+  }
+}
+function handleStatusConfirmAction(){
+  if (selectedUser.value) {
+    usuarioService.update(selectedUser.value.id, { estado: !selectedUser.value.estado })
+      .then(updatedUser => {
+        console.log('Estado actualizado:', updatedUser)
+        reloadData()
+        showStatusConfirmModal.value = false
+        selectedUser.value = null
+      })
+      .catch(error => {
+        console.error('Error actualizando estado:', error)
+        showStatusConfirmModal.value = false
+      })
+  }
 }
 </script>
 
@@ -260,7 +324,7 @@ tbody td{padding:10px 12px; border-bottom:1px solid #e5e7eb; font-size:13px; col
 .pill.-tiny{padding:2px 6px; background:#e9f2ff; color:#2563eb; border:0}
 .pill.-tiny.new{background:#e9f2ff; color:#2563eb}
 
-.actions{display:flex; gap:6px; justify-content:flex-end}
+.actions{display:flex; gap:6px; justify-content:flex-end;text-wrap-mode: nowrap;padding:14px 14px;}
 .icon{width:24px; height:24px; display:grid; place-items:center; border-radius:4px; border:1px solid #e5e7eb; background:#fff; color:#64748b; cursor:pointer; transition:all 0.2s}
 .icon:hover{background:#f8fafc; border-color:#cbd5e1}
 .icon.danger{color:#ef4444}
@@ -273,3 +337,9 @@ tbody td{padding:10px 12px; border-bottom:1px solid #e5e7eb; font-size:13px; col
 .page:disabled{opacity:.5; cursor:not-allowed}
 .page:hover:not(:disabled){background:#f8fafc}
 </style>
+
+
+
+
+
+
