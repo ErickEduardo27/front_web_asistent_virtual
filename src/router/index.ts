@@ -20,6 +20,16 @@ const router = createRouter({
       }
     },
     {
+      path: '/chat-assistant',
+      name: 'chat-assistant',
+      component: () => import('../views/ChatAssistantView.vue'),
+      meta: {
+        layout: 'dashboard',
+        requiresAuth: true,
+        title: 'Chat Asistente'
+      }
+    },	
+    {
       path: '/auth/login-client',
       name: 'login-client',
       component: () => import('../pages/auth/LoginClient.vue'),

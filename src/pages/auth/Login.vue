@@ -177,13 +177,9 @@ const login = async () => {
     await authStore.login(loginData)
 
     // Redirigir a la ruta original o al dashboard
-    const redirectPath = route.query.redirect as string || '/dashboard'
-    if(authStore.perfiles[0].nombre == 'Solicitante') {
-      console.log('Solicitante ingreso')
-      router.push('/ticket-cliente')
-    } else {
-      router.push(redirectPath)
-    }
+    const redirectPath = route.query.redirect as string || '/chat-assistant'
+    router.push(redirectPath)
+
 
   } catch (err) {
     console.error('Error en login:', err)
